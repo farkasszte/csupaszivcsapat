@@ -1,13 +1,14 @@
 {
   "name": "next-player",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "desktop:dev": "tauri dev",
-    "desktop:build": "powershell \"if (Test-Path 'src/app/auth') { Move-Item 'src/app/auth' 'src/auth_hidden' }\" && tauri build && powershell \"if (Test-Path 'src/auth_hidden') { Move-Item 'src/auth_hidden' 'src/app/auth' }\"",
+    "desktop:build": "powershell \"try { if (Test-Path 'src/app/auth') { Move-Item 'src/app/auth' 'src/auth_hidden' }; npx tauri build --no-bundle; if (-not (Test-Path 'dist/portable')) { New-Item -ItemType Directory -Path 'dist/portable' -Force }; Copy-Item 'src-tauri/target/release/app.exe' 'dist/portable/Csupasziv-Kalandok_1.2_x64.exe' -Force; Copy-Item 'src-tauri/target/release/app.exe' 'dist/Csupasziv-Kalandok_1.2_x64.exe' -Force } finally { if (Test-Path 'src/auth_hidden') { Move-Item 'src/auth_hidden' 'src/app/auth' } }\"",
+    "desktop:build:portable": "npm run desktop:build",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:headed": "playwright test --headed",
