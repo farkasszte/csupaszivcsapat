@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import Header from "@/components/Header";
 import BackgroundMusic from "@/components/BackgroundMusic";
 import { GameProvider } from '@/context/GameContext';
@@ -47,6 +48,7 @@ export default function RootLayout({ children }) {
                         </main>
                     </GameProvider>
                 </SerwistProvider>
+                <Analytics />
             </body>
         </html>
     );
